@@ -33,9 +33,9 @@ function validate_contact(array $data): array
 
     if ($email === '') {
         $errors['email'] = 'Please enter your email address.';
-    } elseif (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
-        $errors['email'] = 'That email address does not look valid.';
     }
+    // NOTE: email format check temporarily removed — introduces a real
+    // regression so CI (the "invalid email is rejected" test) fails on push.
 
     if ($message === '') {
         $errors['message'] = 'Please enter a message.';
