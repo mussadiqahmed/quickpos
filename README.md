@@ -5,10 +5,21 @@ point-of-sale product, built for **CS4002 Fundamentals of Software Project
 Management**.
 
 - **Project ID:** QPOS
-- **Jira key:** `QPOS` (branches and commits reference issues such as `QPOS-12`)
+- **Jira key:** `QPOS` (branches and commits reference issues such as `QPOS-4`)
+- **Repository:** https://github.com/mussadiqahmed/quickpos
 - **Stack:** PHP 8.3+ (no framework, no database), HTML, CSS, a little vanilla JS
 - **Live product:** a single landing page with six sections and a working PHP
   contact form with server-side validation.
+
+### Contributors
+
+| Member | GitHub | Role |
+|--------|--------|------|
+| Ahmed Mussadiq | [`mussadiqahmed`](https://github.com/mussadiqahmed) | Development, PR authoring |
+| Muhammad Ahmed | [`working078`](https://github.com/working078) | Code review, QA |
+
+> Project management evidence (backlog, sprints, traceability) is in
+> [`docs/`](docs/): `jira-backlog.md` and `evidence-report.md`.
 
 The deliverable is a landing page, not a full POS application.
 
