@@ -1,0 +1,12 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# PHP
+/vendor/
+
+# Local evidence / scratch (keep the repo focused on source)
+/evidence-local/
