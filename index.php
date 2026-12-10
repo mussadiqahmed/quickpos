@@ -34,6 +34,8 @@ $partials = __DIR__ . '/src/partials';
 <?php include "$partials/header.php"; ?>
 <main>
     <?php include "$partials/hero.php"; ?>
+    <?php include "$partials/features.php"; ?>
+    <?php include "$partials/pricing.php"; ?>
 </main>
 <?php include "$partials/footer.php"; ?>
 <script src="assets/app.js"></script>
