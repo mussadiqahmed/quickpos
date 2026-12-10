@@ -1,0 +1,51 @@
+name: CI
+
+# Runs on pushes to feature/bugfix branches and on PRs targeting main.
+# The final main branch also runs CI so it carries passing evidence.
+on:
+  push:
+    branches:
+      - main
+      - 'feature/**'
+      - 'bugfix/**'
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  php-checks:
+    name: PHP lint & contact-form tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - name: Show PHP version
+        run: php -v
+
+      # Task #12: lint EVERY .php file, not a single hard-coded path.
+      # Any syntax error makes this step (and the job) fail with a visible log.
+      - name: PHP syntax check (php -l) on all .php files
+        run: |
+          set -e
+          found=0
+          while IFS= read -r -d '' file; do
+            found=1
+            echo "Linting $file"
+            php -l "$file"
+          done < <(find . -type f -name '*.php' -not -path './vendor/*' -print0)
+          if [ "$found" -eq 0 ]; then
+            echo "No PHP files found to lint"; exit 1
+          fi
+
+      # Task #13: run the automated contact-form tests. A failed assertion
+      # exits non-zero and fails the job.
+      - name: Run automated tests
+        run: php tests/run.php
