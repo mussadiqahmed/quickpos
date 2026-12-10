@@ -1,0 +1,204 @@
+/* ===========================================================================
+   QuickPOS — stylesheet
+   Design: "the confident checkout". Paper base, ink text, emerald = approved.
+   Tokens first, then components. Responsive at ~375 / 768 / 1280.
+   =========================================================================== */
+
+:root {
+  /* Palette */
+  --ink:        #15201b;   /* near-black with a green cast, not pure/tinted-black cliché */
+  --ink-soft:   #475a52;
+  --ink-mute:   #6b7a73;
+  --paper:      #fbfbf8;
+  --surface:    #f1f3ee;   /* alt section background */
+  --line:       #e2e6df;
+  --emerald:    #16a86b;   /* the single signal colour: CTAs, approved, featured */
+  --emerald-dk: #0f8a57;
+  --amber:      #f5a623;
+  --white:      #ffffff;
+
+  /* Type */
+  --font-display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --font-mono:    'Space Mono', ui-monospace, Menlo, monospace;
+
+  /* Spacing / shape */
+  --wrap:   1120px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --shadow: 0 1px 2px rgba(21,32,27,.04), 0 12px 32px rgba(21,32,27,.07);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+p { margin: 0; }
+img, svg { max-width: 100%; height: auto; }
+a { color: inherit; }
+
+.wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: clamp(20px, 5vw, 40px); }
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: .5rem; font-family: var(--font-body); font-weight: 600; font-size: 1rem;
+  padding: .8rem 1.4rem; border-radius: 999px; border: 1.5px solid transparent;
+  text-decoration: none; cursor: pointer; transition: transform .08s ease, background .15s ease, border-color .15s ease;
+  white-space: nowrap;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--emerald); color: var(--white); }
+.btn-primary:hover { background: var(--emerald-dk); }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--ink); }
+.btn-sm { padding: .55rem 1rem; font-size: .95rem; }
+.btn-block { width: 100%; }
+
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; border-radius: 4px; }
+
+/* ---- Header / nav (Epic 1) ---- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(251,251,248,.85); backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; min-height: 68px; }
+.brand { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: var(--ink); }
+.brand-mark {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px;
+  background: var(--emerald); color: var(--white); font-family: var(--font-mono); font-weight: 700;
+}
+.nav-links { display: flex; align-items: center; gap: clamp(.9rem, 2.4vw, 1.8rem); }
+.nav-links a { text-decoration: none; color: var(--ink-soft); font-weight: 500; }
+.nav-links a:hover { color: var(--ink); }
+.nav-links a.btn { color: var(--white); }
+
+/* ---- Hero (Epic 2) ---- */
+.hero { padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2rem, 5vw, 4rem); }
+.hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.kicker { color: var(--emerald-dk); font-weight: 600; font-size: .95rem; margin-bottom: .9rem; }
+.hero h1 { font-size: clamp(2.6rem, 6.2vw, 4.4rem); font-weight: 800; letter-spacing: -0.03em; }
+.lede { font-size: clamp(1.05rem, 1.6vw, 1.22rem); color: var(--ink-soft); margin-top: 1.1rem; max-width: 34ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
+.hero-stats { display: flex; gap: clamp(1.2rem, 3vw, 2.4rem); margin: 2.4rem 0 0; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+.hero-stats div { display: flex; flex-direction: column; }
+.hero-stats dt { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; }
+.hero-stats dd { margin: 0; color: var(--ink-mute); font-size: .9rem; }
+.hero-mockup { display: flex; justify-content: center; }
+.pos-svg { width: 100%; max-width: 380px; }
+
+/* ---- Sections shared ---- */
+.section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
+.section-alt { background: var(--surface); }
+.section-head { max-width: 46ch; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.section-head h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); letter-spacing: -0.02em; }
+.section-head p { color: var(--ink-soft); margin-top: .7rem; font-size: 1.08rem; }
+
+/* ---- Features (Epic 3) — bordered tiles, distinct icon tints, not identical shadow-cards ---- */
+.features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
+.feature { padding: 1.6rem 1.4rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.feature-icon { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--tint); background: color-mix(in srgb, var(--tint) 12%, white); margin-bottom: 1rem; }
+.feature-icon svg { width: 22px; height: 22px; }
+.feature h3 { font-size: 1.12rem; margin-bottom: .45rem; }
+.feature p { color: var(--ink-soft); font-size: .96rem; }
+
+/* ---- Pricing (Epic 4) ---- */
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; align-items: start; }
+.plan { position: relative; padding: 2rem 1.7rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--white); display: flex; flex-direction: column; gap: .7rem; }
+.plan-featured { border-color: var(--emerald); box-shadow: var(--shadow); }
+.plan-flag { align-self: flex-start; background: var(--emerald); color: var(--white); font-size: .78rem; font-weight: 600; padding: .25rem .7rem; border-radius: 999px; margin: 0 0 .2rem; }
+.plan h3 { font-size: 1.4rem; }
+.plan-for { color: var(--ink-mute); font-size: .95rem; min-height: 2.6em; }
+.price { display: flex; align-items: baseline; gap: .1rem; font-family: var(--font-display); margin: .3rem 0 .6rem; }
+.price-cur { font-size: 1.3rem; font-weight: 600; }
+.price-num { font-size: 2.8rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.price-word { font-size: 1.9rem; }
+.price-per { color: var(--ink-mute); font-size: 1rem; font-family: var(--font-body); }
+.plan-feats { list-style: none; margin: .4rem 0 1.2rem; padding: 0; display: grid; gap: .55rem; }
+.plan-feats li { position: relative; padding-left: 1.6rem; color: var(--ink-soft); font-size: .96rem; }
+.plan-feats li::before { content: ""; position: absolute; left: 0; top: .5em; width: 10px; height: 6px; border-left: 2px solid var(--emerald); border-bottom: 2px solid var(--emerald); transform: rotate(-45deg); }
+.plan .btn { margin-top: auto; }
+
+/* ---- Contact (Epic 5) ---- */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.contact-intro h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); letter-spacing: -0.02em; }
+.contact-intro p { color: var(--ink-soft); margin-top: .8rem; font-size: 1.08rem; }
+.contact-points { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; gap: .7rem; }
+.contact-points li { position: relative; padding-left: 1.7rem; color: var(--ink); }
+.contact-points li::before { content: ""; position: absolute; left: 0; top: .45em; width: 11px; height: 7px; border-left: 2.5px solid var(--emerald); border-bottom: 2.5px solid var(--emerald); transform: rotate(-45deg); }
+.contact-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(1.4rem, 3vw, 2rem); box-shadow: var(--shadow); }
+.field { margin-bottom: 1.1rem; }
+.field label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .4rem; }
+.field input, .field textarea {
+  width: 100%; font: inherit; color: var(--ink); background: var(--paper);
+  border: 1.5px solid var(--line); border-radius: 10px; padding: .75rem .9rem; resize: vertical;
+}
+.field input:focus, .field textarea:focus { border-color: var(--emerald); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--emerald) 18%, transparent); }
+.field [aria-invalid="true"] { border-color: #d64545; background: #fdf4f4; }
+.field-error { color: #b4231f; font-size: .88rem; margin-top: .35rem; }
+.form-alert { background: #fdf4f4; color: #9c1f1b; border: 1px solid #f3cfcf; border-radius: 10px; padding: .7rem .9rem; margin-bottom: 1.2rem; font-size: .95rem; }
+.form-note { color: var(--ink-mute); font-size: .82rem; margin-top: .8rem; text-align: center; }
+
+/* ---- Footer (Epic 6) ---- */
+.site-footer { background: var(--ink); color: #cfd8d2; margin-top: 2rem; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; padding: clamp(2.5rem, 5vw, 3.5rem) 0 2rem; }
+.site-footer .brand, .site-footer .brand-name { color: var(--white); }
+.footer-brand p { color: #93a39b; margin-top: .8rem; max-width: 26ch; }
+.footer-col { display: flex; flex-direction: column; gap: .6rem; }
+.footer-col h4 { color: var(--white); font-size: .95rem; margin-bottom: .3rem; font-family: var(--font-body); font-weight: 600; }
+.footer-col a { color: #a9b6ae; text-decoration: none; font-size: .95rem; }
+.footer-col a:hover { color: var(--white); }
+.footer-base { border-top: 1px solid rgba(255,255,255,.12); padding: 1.2rem 0; }
+.footer-base p { color: #85958c; font-size: .85rem; }
+
+/* ---- Thank-you page ---- */
+.thanks { min-height: 70vh; display: grid; place-items: center; padding: 3rem 0; }
+.thanks-card { text-align: center; max-width: 34rem; }
+.thanks-check { display: inline-grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: color-mix(in srgb, var(--emerald) 14%, white); color: var(--emerald); margin-bottom: 1.4rem; }
+.thanks-check svg { width: 34px; height: 34px; }
+.thanks-card h1 { font-size: clamp(2rem, 5vw, 3rem); }
+.thanks-card p { color: var(--ink-soft); margin: 1rem 0 2rem; font-size: 1.1rem; }
+
+/* ===========================================================================
+   Responsive
+   =========================================================================== */
+
+/* Tablet ~768px */
+@media (max-width: 920px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-mockup { order: -1; }
+  .pos-svg { max-width: 320px; }
+  .lede { max-width: none; }
+  .features { grid-template-columns: repeat(2, 1fr); }
+  .plans { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; }
+  .plan-featured { order: -1; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* Mobile ~375px */
+@media (max-width: 560px) {
+  .nav-links { gap: .9rem; font-size: .95rem; }
+  .nav-links a:not(.btn) { display: none; }      /* keep header clean; links live in footer + CTA stays */
+  .features { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+  .hero-stats { gap: 1.2rem; }
+  .hero-stats dt { font-size: 1.3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
