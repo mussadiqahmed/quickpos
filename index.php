@@ -1,12 +1,39 @@
 <?php
 /**
- * QuickPOS landing page.
+ * QuickPOS landing page + contact-form handler.
+ *
+ * Uses the POST / Redirect / GET pattern: a valid submission is flashed to the
+ * session and the browser is redirected to thankyou.php, so a refresh never
+ * re-submits. Invalid submissions re-render this page with messages and the
+ * user's previous input (escaped). No database or email delivery is used.
  *
  * Page sections live in src/partials/ and map 1:1 to the six Jira Epics.
- * (The PHP contact-form handler is added with the Contact section — QPOS-4.)
  */
 
 declare(strict_types=1);
+
+require __DIR__ . '/src/validate.php';
+
+session_start();
+
+$errors = [];
+$old    = ['name' => '', 'email' => '', 'message' => ''];
+
+// Only process the form on a genuine POST. A GET simply renders the page,
+// which is the correct, safe response to an incorrect HTTP method here.
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $result = validate_contact($_POST);
+    $old    = $result['clean'];
+
+    if ($result['valid']) {
+        // Simulate a successful submission — no email is sent, no data stored.
+        $_SESSION['flash_name'] = $result['clean']['name'];
+        header('Location: thankyou.php', true, 303);
+        exit;
+    }
+
+    $errors = $result['errors'];
+}
 
 /** Escape a value for safe output in HTML. */
 function e(string $value): string
@@ -36,6 +63,7 @@ $partials = __DIR__ . '/src/partials';
     <?php include "$partials/hero.php"; ?>
     <?php include "$partials/features.php"; ?>
     <?php include "$partials/pricing.php"; ?>
+    <?php include "$partials/contact.php"; ?>
 </main>
 <?php include "$partials/footer.php"; ?>
 <script src="assets/app.js"></script>
