@@ -79,10 +79,24 @@ escaped to `&lt;script&gt;`; GET renders page (safe handling of non-POST).
 
 **CI:** 7 workflow runs; green on main; one deliberate red (QPOS-7) then green.
 
+## Part B status (Jira)
+
+The Atlassian account `mussadiqahmed90@gmail.com` has **no active Jira product**
+(`mussadiqahmed90.atlassian.net` → 503 Product Unavailable), so no issues could be
+created by automation. A turnkey kit is provided instead:
+- `docs/jira-backlog.md` — full epics/stories/AC/sprints/retros/bug.
+- `docs/jira-import.csv` — one-click import of all 21 issues, row-ordered so the
+  seven development items become `QPOS-1..QPOS-7` (matching the Git history).
+- `docs/jira-setup-guide.md` — create the project, import, set sprints, connect
+  GitHub for Jira.
+
+Once the free Jira Scrum project (key `QPOS`) is created and the CSV imported, the
+existing `QPOS-n` commits/PRs will surface as Development links on the issues.
+
 ## Known limitations
 
-- Jira project creation is pending an interactive Jira login in the automation
-  browser; the complete backlog is authored and ready to create.
+- Jira issues are provisioned by the project owner from the kit above (no Jira
+  product existed to automate into).
 - PR reviews are provided by a second GitHub account (`working078`) that the
   project owner controls, representing the second group member — authorised by
   the owner. This is disclosed rather than presented as an independent reviewer.
