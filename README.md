@@ -5,6 +5,7 @@ point-of-sale product, built for **CS4002 Fundamentals of Software Project
 Management**.
 
 - **Project ID:** QPOS
+- **Group roll numbers:** 21F-9295, 22F0500, 22F3058
 - **Jira key:** `QPOS` (branches and commits reference issues such as `QPOS-4`)
 - **Jira project:** https://mussadiqahmed90-1796916745009.atlassian.net/jira/software/c/projects/QPOS/boards/3
 - **Repository:** https://github.com/mussadiqahmed/quickpos
