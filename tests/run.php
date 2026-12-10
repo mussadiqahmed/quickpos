@@ -63,6 +63,10 @@ check('too-short message is rejected', $r['valid'] === false && isset($r['errors
 $r = validate_contact(['name' => '  Bilal  ', 'email' => '  b@example.com  ', 'message' => '  Please send pricing details.  ']);
 check('valid values are trimmed', $r['valid'] === true && $r['clean']['name'] === 'Bilal');
 
+// 9. Regression guard for QPOS-7: an email with no domain dot is rejected.
+$r = validate_contact(['name' => 'Omar', 'email' => 'omar@localhost', 'message' => 'Please send pricing details.']);
+check('email without a valid domain is rejected (QPOS-7 regression)', $r['valid'] === false && isset($r['errors']['email']));
+
 echo "---------------------------\n";
 echo "Passed: {$passed}  Failed: {$failed}\n";
 
